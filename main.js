@@ -1,0 +1,8 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js";
+import { firebaseConfig } from './firebase-config.js';
+const app = initializeApp(firebaseConfig); const db = getDatabase(app);
+
+onValue(ref(db,'links'), snap=>{ const el=document.getElementById('links'); el.innerHTML=''; const obj=snap.val()||{}; Object.values(obj).forEach(l=>{ const a=document.createElement('a'); a.className='btn'; a.href=l.url||'#'; a.textContent = l.title||'--'; el.appendChild(a); }); });
+onValue(ref(db,'ads'), snap=>{ const obj=snap.val()||{}; const arr=Object.values(obj||{}); const sec=document.getElementById('ads'); if(!arr.length){ sec.classList.add('hidden'); return;} sec.classList.remove('hidden'); const box=document.getElementById('adsBox'); box.innerHTML=''; arr.forEach(a=>{ const d=document.createElement('div'); d.textContent = a.text||''; box.appendChild(d); }); });
+onValue(ref(db,'honor'), snap=>{ const obj=snap.val()||{}; const arr=Object.values(obj||{}); const sec=document.getElementById('honors'); const grid=document.getElementById('honorsGrid'); if(!arr.length){ sec.classList.add('hidden'); return;} sec.classList.remove('hidden'); grid.innerHTML=''; arr.forEach(h=>{ const c=document.createElement('div'); c.className='section'; c.innerHTML = '<div style="font-weight:800">'+(h.title||'')+'</div><div style="opacity:.7">'+(h.center||'')+'</div>'; grid.appendChild(c); }); });
